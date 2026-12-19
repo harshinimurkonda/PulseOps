@@ -1,0 +1,30 @@
+PulseOps 2.0  |  Windows quick start
+
+1. Extract the entire ZIP into a new folder. Leave PulseOps 1.0 separate.
+2. Open PulseOps2. Double-click Start-Windows (Windows Batch File).
+3. Wait for the browser. Keep the black window open.
+4. Your username is admin. Choose a NEW password of at least 12 characters.
+   Enter it twice. Click Open dashboard. Keep your password private.
+
+You already installed Python 3.12 for version 1. Version 2 creates a separate
+environment and downloads its own packages on the first run. If Python is
+missing, the launcher asks before using Windows Package Manager.
+
+A 30-second test
+
+1. Open Settings. Tick Auto-restart on outage and click Save policy.
+2. Click Overview, then Stop. Wait about 15 seconds. Do not click Normal.
+3. Open Incidents. Look for Resolved. Open Diagnosis & timeline.
+4. Click PDF report to download your report.
+
+Slow adds a delay. Click Normal to remove it. Auto-restart only handles an
+outage of the built-in Checkout API.
+
+To stop PulseOps, click the black window and press Ctrl+C. If Windows asks
+whether to terminate the batch job, choose Y. Start-Windows reopens it.
+
+To add a website you control, open Manage-Websites after the first setup.
+Enter its name and health URL, click Add or update, then Save and close.
+Restart PulseOps. Each endpoint receives a request about every 3 seconds.
+
+GUIDE.md explains email, custom models, Docker, hosting and troubleshooting.

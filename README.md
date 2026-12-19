@@ -1,2 +1,63 @@
 # PulseOps
-Intelligent server monitoring and incident management system featuring real-time performance tracking, machine learning-based anomaly detection, failure forecasting, automatic service recovery, role-based access control and PDF reporting. Built with Python, FastAPI, React, WebSockets and Scikit-learn.
+
+PulseOps checks whether a website is reachable, how long it takes to respond and whether a problem persists. It records incidents in a database and streams the results to a React dashboard. A built-in Checkout API lets you demonstrate an outage and recovery on one laptop.
+
+**Python 3.12 · FastAPI · React · WebSockets · SQLite / PostgreSQL · scikit-learn**
+
+## Run it
+
+On Windows, extract the project, open **Start-Windows.bat** and keep the terminal open. The launcher creates a local Python environment and opens the dashboard. Choose a new admin password of at least 12 characters.
+
+On Linux or macOS, run these commands from the project directory.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python launch.py
+```
+
+Use the URL printed in the terminal. The default is http://127.0.0.1:8020. The React bundle is included. No cloud account is needed.
+
+## Try a failure and watch the recovery
+
+1. In **Settings**, enable **Auto-restart on outage** for Checkout API and save the policy.
+2. In **Overview**, select **Stop** once. Leave the controls untouched for about 15 seconds.
+3. Open **Incidents** and expand **Diagnosis & timeline**. Compare the failed checks with the restart event under **Settings → Activity log**.
+4. Select **Slow** to add 850 ms of delay. The service still responds, but it exceeds the default 700 ms limit. Select **Normal** to end the delay.
+5. Download a PDF or CSV from **Incidents**.
+
+Only the built-in service can be restarted. Additional websites receive read-only HTTP health checks. Monitor only endpoints you have permission to check.
+
+## How it works
+
+| Component | Responsibility |
+| --- | --- |
+| FastAPI and WebSockets | Authenticate users and stream dashboard updates |
+| Monitoring loop | Check up to 12 additional endpoints concurrently every three seconds |
+| Incident ledger | Open a ticket after two bad checks, prevent duplicates and resolve after two healthy checks |
+| Diagnostic rules | Compare HTTP errors, connection timings and recent log patterns to suggest likely causes |
+| Analytics | Show availability and response times over one hour, one day or seven days |
+| Team access | Give viewers read-only access and reserve changes for administrators |
+
+### Two different machine learning tasks
+
+Isolation Forest flags unusual response times after learning a baseline. A random forest uses eight recent checks to estimate whether a failed or late response will occur in the next three checks. Forecasts are advisory. An abrupt failure may have no visible warning.
+
+The bundled benchmark uses **synthetic data**. On 360 held-out windows the model detected 38 of 52 positive cases and produced five false alarms. The dashboard reports observed outcomes separately. See the [guide](GUIDE.md#machine-learning) for custom data and evaluation.
+
+## Development
+
+Run from an activated Python environment. The browser test needs port 8020 free.
+
+```bash
+python -m unittest discover -s tests -v
+python forecast.py
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_demo.py
+```
+
+After changing the React source, run `npm ci` and `npm run build`. The [setup guide](GUIDE.md) covers SMTP, website management, Docker Compose, PostgreSQL and HTTPS hosting. The [third-party notices](THIRD_PARTY.txt) cover bundled frontend dependencies.
+
+Keep local databases, credentials, logs and exports out of Git. This project is a single-process monitoring demonstration. Monitoring pauses when the process stops.

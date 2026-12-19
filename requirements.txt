@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+websockets==16.0
+psutil==7.2.2
+httpx==0.28.1
+scikit-learn==1.8.0
+psycopg[binary]==3.3.10
+starlette==1.6.0
+reportlab==4.4.10
+python-dotenv==1.2.2

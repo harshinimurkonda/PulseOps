@@ -1,0 +1,11 @@
+data/
+.env
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.db
+
+.ruff_cache/
+*.log
+*.csv
