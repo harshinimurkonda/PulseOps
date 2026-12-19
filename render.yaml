@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pulseops-harshinimurkonda
+    runtime: docker
+    region: singapore
+    plan: free
+    autoDeployTrigger: off
+    envVars:
+      - key: INITIAL_PASSWORD
+        generateValue: true
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"

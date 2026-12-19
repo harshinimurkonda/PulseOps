@@ -19,6 +19,14 @@ python launch.py
 
 Use the URL printed in the terminal. The default is http://127.0.0.1:8020. The React bundle is included. No cloud account is needed.
 
+## Free Render demo
+
+[Deploy to Render](https://dashboard.render.com/blueprint/new?repo=https://github.com/harshinimurkonda/PulseOps)
+
+The Blueprint creates one Free Docker web service in Singapore. Check the plan before deploying. Sign in as `admin` with the generated `INITIAL_PASSWORD` from the service's Environment tab. Keep that value private. Share a Viewer account for demonstrations.
+
+The demo measures the cloud host and built-in Checkout API. It sleeps after 15 minutes without incoming traffic. Local SQLite data, including incidents, policy changes and added accounts, disappears on sleep, restart or redeploy. The admin account is recreated from the same environment secret. For persistent data, configure a separate PostgreSQL database with `DATABASE_URL` before use. No database service is provisioned by this Blueprint. Automatic deploys are off.
+
 ## Try a failure and watch the recovery
 
 1. In **Settings**, enable **Auto-restart on outage** for Checkout API and save the policy.

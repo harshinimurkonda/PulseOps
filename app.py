@@ -35,7 +35,7 @@ DATA = Path(os.getenv("DATA_DIR", ROOT / "data"))
 sessions = {}
 attempts = {}
 demo = Demo()
-CLOUD = os.getenv("PUBLIC_HOST", "")
+CLOUD = os.getenv("PUBLIC_HOST") or os.getenv("RENDER_EXTERNAL_HOSTNAME", "")
 COOKIE = "pulse2"
 
 
