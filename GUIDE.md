@@ -88,3 +88,14 @@ Caddy terminates HTTPS and forwards WebSockets. Visit the HTTPS hostname, confir
 The browser test uses temporary data and disables email. Set TEST_DATABASE_URL only to a fresh disposable PostgreSQL database for a PostgreSQL run. GitHub Actions configuration in .github/workflows runs tests on Linux and Windows after upload.
 
 If you see a blank page, verify the printed URL and keep the terminal open. If startup fails after customising settings, check .env, sites.json and training.csv. If the monitor stops, inspect the terminal and database connection, then restart. If you forget your local password, preserve data/pulse2.db as a private backup before switching to a fresh data directory. A new database starts with empty history.
+
+## Hosting on Render Free
+
+Keep a single worker. Before a redeploy, export tickets as CSV and PDF. Changing databases starts an empty history and does not transfer existing SQLite records or passwords. Export files are reports, not a database backup.
+
+1. Create a dedicated PostgreSQL database. Set Render's `DATABASE_URL` to its direct TLS connection URI. Keep credentials out of Git and screenshots. Keep `INITIAL_PASSWORD` for first admin creation.
+2. Set `DEMO_PASSWORD` to a unique 12–128 character secret different from the admin password. On startup a missing lowercase `demo` account is created as a viewer. Existing accounts retain their roles, passwords and disabled status. With temporary SQLite, this restores only that viewer and the admin after a reset. Use PostgreSQL to keep account changes and tickets.
+3. For email on Render Free use the Resend HTTPS API. Set `RESEND_API_KEY`, `SMTP_FROM` (an approved sender) and `SMTP_TO` (one authorized recipient). The HTTPS option takes precedence over SMTP. The provider receives the incident subject and text. Leave email unset to opt out.
+4. Save and deploy. Verify **Team**. Use **Settings → Send test email** only with the recipient's permission. Check delivery in the inbox. Test a viewer session in a separate browser and confirm controls are disabled. Verify that a test ticket remains after restart before relying on persistence.
+
+The free host sleeps when idle, so checks pause. Monitor database compute and storage allowances separately. A running monitor reads and writes regularly. Keep the database in the same region when possible.

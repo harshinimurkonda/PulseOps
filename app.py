@@ -27,7 +27,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from engine import Engine
 from forecast import scores, windows
 from insights import pdf
-from monitor import Demo, Ledger
+from monitor import Demo, Ledger, mail_enabled
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env", interpolate=False)
@@ -86,6 +86,9 @@ async def lifespan(app):
         await create("admin", os.environ["INITIAL_PASSWORD"], "admin")
     if not account("admin") and (CLOUD or os.getenv("CONTAINER")):
         raise RuntimeError("Set INITIAL_PASSWORD before deployment")
+    # Never overwrite or re-enable an existing account.
+    if os.getenv("DEMO_PASSWORD") and not account("demo"):
+        await create("demo", os.environ["DEMO_PASSWORD"], "viewer")
     await demo.change("normal")
     targets = {"Checkout API": f"http://127.0.0.1:{demo.port}/health"}
     path = DATA / "sites.json"
@@ -302,8 +305,8 @@ async def acknowledge(request: Request, ticket: int):
 @app.post("/mail-test")
 async def test_mail(request: Request):
     require(request, True)
-    if not os.getenv("SMTP_HOST"):
-        raise HTTPException(400, "Configure SMTP in .env first.")
+    if not mail_enabled():
+        raise HTTPException(400, "Configure a mail provider, sender and recipient first.")
     await engine.email("Test message from PulseOps")
     return {"result": engine.state["mail"]}
 

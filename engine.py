@@ -1,5 +1,4 @@
 import asyncio
-import os
 import secrets
 import time
 
@@ -8,7 +7,7 @@ import psutil
 
 from forecast import Forecast
 from insights import explain
-from monitor import Detector, notify, probe
+from monitor import Detector, mail_enabled, notify, probe
 
 
 class Engine:
@@ -21,7 +20,7 @@ class Engine:
             "history": [],
             "services": [],
             "model": self.model.stats,
-            "mail": "Configured" if os.getenv("SMTP_HOST") else "Off",
+            "mail": "Configured" if mail_enabled() else "Off",
         }
         self.pending = set()
         self.restarted = False
@@ -146,7 +145,7 @@ class Engine:
             event = db.record(name, reason, hint, signals, evidence)
             if event:
                 db.log(event)
-                if os.getenv("SMTP_HOST"):
+                if mail_enabled():
                     task = asyncio.create_task(self.email(event))
                     self.pending.add(task)
                     task.add_done_callback(self.pending.discard)

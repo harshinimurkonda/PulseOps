@@ -1,6 +1,18 @@
-# PulseOps
+# PulseOps 2.0
 
-PulseOps checks whether a website is reachable, how long it takes to respond and whether a problem persists. It records incidents in a database and streams the results to a React dashboard. A built-in Checkout API lets you demonstrate an outage and recovery on one laptop.
+[Live dashboard](https://pulseops-monitor.onrender.com) · [Setup guide](GUIDE.md) · [Run a recovery test](#try-a-failure-and-watch-the-recovery)
+
+PulseOps checks a service every three seconds and turns repeated failures into a single incident. The dashboard shows response time, availability, host metrics and the incident timeline as they change.
+
+The hosted demo requires sign-in. Ask the project owner for viewer access. The free host can take a minute to wake up. The walkthrough below is available without an account.
+
+## From outage to recovery
+
+| 1. Checkout API stopped | 2. Normal service restored |
+| --- | --- |
+| Two failed checks opened ticket #1. The viewer could inspect the diagnosis while the controls stayed locked. | After the admin restored the service, two successful checks resolved the ticket. Availability still reflects earlier failures in the last 100 checks. |
+
+This walkthrough describes a controlled outage on the hosted demo. The risk estimate uses synthetic training data.
 
 **Python 3.12 · FastAPI · React · WebSockets · SQLite / PostgreSQL · scikit-learn**
 

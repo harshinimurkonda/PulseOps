@@ -183,8 +183,23 @@ class Ledger:
                 return f"Resolved #{row['id']} · {name}"
 
 
+def mail_enabled():
+    return bool(os.getenv("SMTP_FROM") and os.getenv("SMTP_TO")
+                and (os.getenv("RESEND_API_KEY") or os.getenv("SMTP_HOST")))
+
+
 def notify(event):
     env = os.environ
+    if env.get("RESEND_API_KEY"):
+        response = httpx.post(
+            "https://api.resend.com/emails",
+            headers={"Authorization": "Bearer " + env["RESEND_API_KEY"]},
+            json={"from": env["SMTP_FROM"], "to": [env["SMTP_TO"]],
+                  "subject": "PulseOps | " + event, "text": event},
+            timeout=10, follow_redirects=False,
+        )
+        response.raise_for_status()
+        return
     message = EmailMessage()
     message["Subject"] = "PulseOps | " + event
     message["From"], message["To"] = env["SMTP_FROM"], env["SMTP_TO"]

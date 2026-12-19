@@ -623,7 +623,7 @@ function SettingsPage({ d, act }) {
       <section>
         <h2>Email alerts · {d.mail}</h2>
         <p>
-          Configure your SMTP provider in .env, then restart. Alerts are sent
+          Configure Resend or SMTP on the server, then restart. Alerts are sent
           when a ticket opens or resolves.
         </p>
         <button disabled={d.mail === "Off"} onClick={() => act("/mail-test")}>
